@@ -13,4 +13,4 @@ A simple book catalogue web application made with **_Spring Boot_** as the backe
 2. Resolve any dependency issues by fetching to the Maven Repositories
 3. Start the MySQL docker container by running:
    `docker compose up`
-4. Run the project with `mvn spring-boot: run`
+4. Run the project with `mvn compile && mvn spring-boot: run`
