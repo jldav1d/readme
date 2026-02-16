@@ -7,6 +7,7 @@ A simple book catalogue web application made with **_Spring Boot_** as the backe
 - **JPA/Hibernate**: for data access and models
 - **Spring Test**: provides mock objects for unit tests
 - **Lombok**: for helpful annotations to reduce code legibility
+- **Maven**: for managing dependencies and building the project
 
 ### Setup
 1. Get a copy of this project, by cloning the repository
