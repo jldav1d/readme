@@ -1,5 +1,6 @@
 package com.david.readme.controllers;
 
+import com.david.readme.dtos.AddBookRequest;
 import com.david.readme.dtos.GetBooksByCategory;
 import com.david.readme.dtos.PaginatedResponse;
 import com.david.readme.models.Book;
@@ -10,7 +11,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/v1/books")
@@ -46,5 +49,13 @@ public class BookController {
         }
         return ResponseEntity.ok(books);
     }
+
+    @PostMapping("/add")
+    public ResponseEntity<?> addBook(@RequestBody AddBookRequest bookRequest) {
+        this.bookService.addNewBook(bookRequest);
+        return ResponseEntity.ok(new SimpleMessage("Book added successfully"));
+    }
 }
 
+record SimpleMessage(String message){
+}
