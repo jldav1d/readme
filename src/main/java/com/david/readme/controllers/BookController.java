@@ -1,5 +1,6 @@
 package com.david.readme.controllers;
 
+import com.david.readme.dtos.AddBookRequest;
 import com.david.readme.dtos.GetBooksByCategory;
 import com.david.readme.dtos.PaginatedResponse;
 import com.david.readme.models.Book;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/v1/books")
@@ -49,24 +51,8 @@ public class BookController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<?> addBook(@RequestBody Book bookRequest) {
-
-        System.out.println(bookRequest);
-
-        if(this.bookService.isSlugADuplicate(bookRequest.getSlug())){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Duplicate slug is not allowed");
-        }
-
-        if(bookRequest.getPrice().compareTo(BigDecimal.ZERO) <= 0){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Negative price number is not allowed");
-        }
-
-        if(bookRequest.getStock() < 0){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Negative stock number is not allowed");
-        }
-
+    public ResponseEntity<?> addBook(@RequestBody AddBookRequest bookRequest) {
         this.bookService.addNewBook(bookRequest);
-
         return ResponseEntity.ok(new SimpleMessage("Book added successfully"));
     }
 }
