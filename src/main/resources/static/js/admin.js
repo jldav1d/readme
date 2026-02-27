@@ -8,14 +8,24 @@ addNewBookForm.addEventListener('submit', async (e) => {
 
     console.log(Object.fromEntries(form));
 
+    const publishedAt = new Date(form.get('publishedAt')).toISOString();
+
+    console.log(publishedAt);
+
+    console.log({...Object.fromEntries(form), publishedAt})
+
     try {
         const response = await fetch(API_BASE_URL + "/books/add", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify(Object.fromEntries(form)),
+            body: JSON.stringify({...Object.fromEntries(form), publishedAt}),
         });
+
+        if(response.ok){
+            addNewBookForm.reset();
+        }
 
         console.log(await response.json());
     }
